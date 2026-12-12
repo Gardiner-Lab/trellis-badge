@@ -19,7 +19,9 @@ screen work everywhere the same way:
 | **Hold** a button ~1 s | its second action (shown on screen) |
 
 The bottom line of every screen says what the buttons do right now. From the nametag, any button opens
-the menu.
+the menu:
+
+![The app menu](images/screens/menu.png)
 
 | App | What it does | Buttons |
 |---|---|---|
@@ -31,6 +33,33 @@ the menu.
 | **Reflex** | Reaction game on the LEDs. Solo (best time saved) or Duel (left vs right player, first to 5). | L solo/duel, R start; press when the lights come on. |
 | **Echo** | Memory game: repeat the growing left/right light sequence. | L = left light, R = right light. |
 | **Drift** | Puff a dandelion seed through gaps in the grass. Slow-motion, since e-paper redraws about twice a second. | Any button puffs upward. |
+
+### Screens
+
+All screenshots below are framebuffer dumps from a real badge (`tests/screens*.py`).
+
+**Timer:** pick a preset, running, paused, and the alarm screen (counting overtime).
+![Timer](images/screens/timer.png)
+
+**Stopwatch** (running with laps, stopped) and **Counter** (normal, and after the first long press of R:
+hold again to reset).
+![Stopwatch](images/screens/stopwatch.png)
+![Counter](images/screens/counter.png)
+
+**Status** app and **Nametag** app (choosing which nametag to wear).
+![Status and Nametag apps](images/screens/status_nametag_app.png)
+
+**Nametags** as they stay on the screen: with text lines, with small icons, and with a long and a short status.
+![Nametags](images/screens/nametag.png)
+
+**Reflex:** solo intro, waiting for the lights, a result, and a duel round.
+![Reflex](images/screens/reflex.png)
+
+**Echo:** intro, watching the lights, your turn, game over.
+![Echo](images/screens/echo.png)
+
+**Drift:** intro, two moments of a run, and game over.
+![Drift](images/screens/drift.png)
 
 ### Status
 

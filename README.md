@@ -27,6 +27,10 @@ Linux. The badge carries a copy of that app, so nobody needs this repository to 
 
 Two buttons drive everything: **left = next**, **right = select**, **both = back**.
 
+![Timer screens on the badge](docs/images/screens/timer.png)
+
+Screenshots of every app: [docs/05-using-the-badge.md](docs/05-using-the-badge.md#screens).
+
 ## Build your own badges
 
 | Step | Guide |
