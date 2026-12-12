@@ -1,4 +1,4 @@
-# hackstet badge – PCB v1.1
+# Trellis Badge – PCB v1.1 (archived)
 
 Generated from `eink_badge_sch_ROI9l5D3jj.pdf` + `bom_RDidQocjmJ.csv` by the scripts in `../pcb_gen/`
 (rebuild: `cd pcb_gen && ./build_all.sh`).
@@ -15,9 +15,9 @@ Generated from `eink_badge_sch_ROI9l5D3jj.pdf` + `bom_RDidQocjmJ.csv` by the scr
 * Back: everything else. J2 (FPC) at the right edge – the display FPC wraps around that edge.
 * Two 3.2 mm lanyard holes at the top corners, plus a 13 × 3 mm badge-clip slot at top centre
   (2.8 mm of board above it). Size/position: `SLOT_*` in `pcb_gen/gen_board.py`.
-* Front silkscreen art: the five 44 px Badger icons (lab, dandelion, ppp, random, trellis) from `../art/*.bit`,
-  0.16 mm/pixel (≈7 mm each), in the strip above the display. Added by `pcb_gen/add_art.py`; swap icons by
-  editing `ICONS` there and running `SKIP_ROUTE=1 ./build_all.sh` (no re-route needed).
+* Silkscreen: "Trellis Badge v1.1" on the back; no front artwork. (The boards originally made from this
+  version had icons on the front and the old project name; those were removed from the archived files.
+  Copper, mask, drill and assembly data are unchanged.)
 * Previews: `render_top.png`, `render_bottom.png`.
 
 ## Changes vs. the original schematic (please copy into your .kicad_sch)

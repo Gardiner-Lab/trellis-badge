@@ -1,12 +1,12 @@
 G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,10.0.8*
-G04 #@! TF.CreationDate,2026-11-26T22:41:08+01:00*
+G04 #@! TF.CreationDate,2026-12-12T21:00:13+01:00*
 G04 #@! TF.ProjectId,hackstet_badge,6861636b-7374-4657-945f-62616467652e,rev?*
 G04 #@! TF.SameCoordinates,Original*
 G04 #@! TF.FileFunction,Copper,L2,Inr*
 G04 #@! TF.FilePolarity,Positive*
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.8) date 2026-11-26 22:41:08*
+G04 Created by KiCad (PCBNEW 10.0.8) date 2026-12-12 21:00:13*
 %MOMM*%
 %LPD*%
 G01*
