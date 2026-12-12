@@ -62,7 +62,6 @@ hardware/          the circuit board (CERN-OHL-P)
   pcb/               v1.2: KiCad board, Gerbers, JLCPCB BOM + placement files, renders
   pcb_gen/           scripts that generate and route the board from the netlist
   original_design/   the original schematic (PDF) and BOM the board was made from
-  art/               silkscreen icons
   archive/pcb_v1.1/  previous version (different buttons), for reference
 docs/              build and user guides
 ```
@@ -76,7 +75,6 @@ and buttons.
 Known limitations of this board revision:
 - There is no battery or charger. Use USB power (a power bank works) when you need the apps; see
   [the hardware reference](docs/06-hardware-reference.md#power-and-batteries) for adding a battery.
-- The back silkscreen still reads "hackstet badge v1.1"; the front says v1.2. The board is v1.2.
 
 ## Acknowledgements
 

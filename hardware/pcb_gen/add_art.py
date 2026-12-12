@@ -1,4 +1,7 @@
-"""Add the Badger .bit icons as front silkscreen art (idempotent).
+"""Silkscreen art pass (idempotent): optional .bit icons on the front, board title on the back.
+
+The front icons were removed in v1.2 (the name "Trellis Badge" / "v1.2" sits in the top strip
+instead, see gen_board.py). To put icons back, list them in ICONS with their x centres.
 
 .bit format: uint16 LE width, uint16 LE height, then 1-bpp rows (MSB first,
 rows padded to whole bytes), bit set = dark pixel.
@@ -13,12 +16,11 @@ import pcbnew
 MM = pcbnew.FromMM
 OX, OY = 100.0, 100.0
 ART = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art")
-ICONS = ["icon-lab", "icon-dandelion", "icon-ppp", "icon-random", "icon-trellis"]
+ICONS = []                        # e.g. [("icon-name", 13.5)]: .bit files in ../art, x centre in mm
 PX = 0.16                         # mm per pixel (JLC silkscreen min feature ~0.15 mm)
-# 3 left / 2 right of the 13 mm badge-clip slot at x=43 (slot spans 36.5..49.5)
-CENTERS_X = [13.5, 22.1, 30.7, 59.15, 67.75]
 CENTER_Y = 3.75                   # strip between top edge and display window (y 0..7.5)
-TITLE = "hackstet badge v1.1"
+TITLE = "Trellis Badge v1.2"
+OLD_TITLES = {TITLE, "hackstet badge v1.1", "hackstet badge v1.2"}
 
 
 def read_bit(path):
@@ -49,14 +51,14 @@ def icon_poly(w, h, px, cx, cy):
 
 
 board = pcbnew.LoadBoard(sys.argv[1])
-# remove previous art / title so the script can be re-run
+# remove previous art / titles so the script can be re-run
 for d in list(board.GetDrawings()):
     if d.GetClass() == "PCB_SHAPE" and d.GetLayer() == pcbnew.F_SilkS and d.GetShape() == pcbnew.SHAPE_T_POLY:
         board.Remove(d)
-    elif d.GetClass() == "PCB_TEXT" and d.GetText() == TITLE:
+    elif d.GetClass() == "PCB_TEXT" and d.GetText() in OLD_TITLES:
         board.Remove(d)
 
-for name, cx in zip(ICONS, CENTERS_X):
+for name, cx in ICONS:
     w, h, px = read_bit(os.path.join(ART, name + ".bit"))
     ps = icon_poly(w, h, px, cx, CENTER_Y)
     for i in range(ps.OutlineCount()):
@@ -73,7 +75,7 @@ for name, cx in zip(ICONS, CENTERS_X):
         board.Add(s)
     print(f"{name}: {w}x{h}px -> {w*PX:.1f}x{h*PX:.1f} mm, {ps.OutlineCount()} polygons")
 
-# title moves to the back silkscreen
+# board title on the back silkscreen
 t = pcbnew.PCB_TEXT(board)
 t.SetText(TITLE)
 t.SetPosition(pcbnew.VECTOR2I(MM(OX + 20.0), MM(OY + 22.0)))
@@ -84,4 +86,4 @@ t.SetTextThickness(MM(0.18))
 board.Add(t)
 
 pcbnew.SaveBoard(sys.argv[1], board)
-print("art added")
+print("art pass done (%d icons)" % len(ICONS))

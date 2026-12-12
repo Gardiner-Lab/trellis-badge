@@ -1,4 +1,4 @@
-# hackstet badge – PCB v1.2
+# Trellis Badge – PCB v1.2
 
 Based on the [eInk Badge by Pablo Trujillo Juan](https://www.hackster.io/pablotrujillojuan/eink-badge-ca154f).
 Generated from its schematic and BOM (`../original_design/eink_badge_schematic.pdf` + `eink_badge_bom.csv`) by the scripts in
@@ -17,9 +17,10 @@ Step-by-step ordering instructions: [`docs/01-ordering.md`](../../docs/01-orderi
 * Back: everything else. J2 (FPC) at the right edge – the display FPC wraps around that edge.
 * Two 3.2 mm lanyard holes at the top corners, plus a 13 × 3 mm badge-clip slot at top centre
   (2.8 mm of board above it). Size/position: `SLOT_*` in `pcb_gen/gen_board.py`.
-* Front silkscreen art: the five 44 px Badger icons (lab, dandelion, ppp, random, trellis) from `../art/*.bit`,
-  0.16 mm/pixel (≈7 mm each), in the strip above the display. Added by `pcb_gen/add_art.py`; swap icons by
-  editing `ICONS` there and running `SKIP_ROUTE=1 ./build_all.sh` (no re-route needed).
+* Silkscreen: "Trellis Badge" and "v1.2" in the strip above the display (either side of the clip slot), and
+  "Trellis Badge v1.2" on the back. No artwork. `pcb_gen/add_art.py` can still print 1-bit `.bit` icons
+  in that strip (list them in `ICONS`); `pcb_gen/retitle_front.py` changes the front text without touching
+  copper. Earlier boards (including the first batch) carried the lab's icons and the old name.
 * Previews: `render_top.png`, `render_bottom.png`.
 
 ## Changes vs. the original schematic (please copy into your .kicad_sch)

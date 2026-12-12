@@ -405,7 +405,9 @@ def main(out):
     label("A", 11.0, 53.6); label("B", 24.0, 53.6)
     label("GP26", 11.0, 46.4, size=0.8); label("GP29", 24.0, 46.4, size=0.8)
     label("GP28", 66.0, 52.4, size=0.8); label("GP27", 74.0, 52.4, size=0.8)
-    label("hackstet badge v1.2", 45.0, 3.6, size=1.2)
+    # name in the top strip, either side of the badge-clip slot (slot spans x 36.5..49.5)
+    label("Trellis Badge", 22.5, 3.75, size=1.6)
+    label("v1.2", 64.0, 3.75, size=1.6)
     # back labels
     label("FPC wraps around right edge to J2", 20.0, 24.5, "B", 0.8)
     label("BOOT", 57.0, 12.0, "B", 0.9); label("RESET", 24.0, 12.0, "B", 0.9)
