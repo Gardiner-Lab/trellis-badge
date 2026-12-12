@@ -1,6 +1,7 @@
 # hackstet badge – PCB v1.2
 
-Generated from `../original_design/eink_badge_schematic.pdf` + `eink_badge_bom.csv` by the scripts in
+Based on the [eInk Badge by Pablo Trujillo Juan](https://www.hackster.io/pablotrujillojuan/eink-badge-ca154f).
+Generated from its schematic and BOM (`../original_design/eink_badge_schematic.pdf` + `eink_badge_bom.csv`) by the scripts in
 `../pcb_gen/` (rebuild: `cd ../pcb_gen && ./build_all.sh`, see `docs/07-developing.md`).
 Step-by-step ordering instructions: [`docs/01-ordering.md`](../../docs/01-ordering.md).
 

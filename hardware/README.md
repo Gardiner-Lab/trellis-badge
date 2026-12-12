@@ -11,4 +11,18 @@
 Ordering: [docs/01-ordering.md](../docs/01-ordering.md). Pins, power and battery options:
 [docs/06-hardware-reference.md](../docs/06-hardware-reference.md).
 
-Licensed under the CERN Open Hardware Licence Version 2 - Permissive ([LICENSE](LICENSE)).
+## Credit
+
+The circuit is based on the **eInk Badge** by Pablo Trujillo Juan
+([Hackster](https://www.hackster.io/pablotrujillojuan/eink-badge-ca154f),
+[Hackaday.io](https://hackaday.io/project/203217-eink-badge)). The original schematic and BOM are in
+[`original_design/`](original_design). Changes from it:
+- a new 4-layer layout generated from the schematic by script,
+- the black/white GDEY029T94 (SSD1680) display instead of the original four-colour GDEY029F51,
+- added ESD protection, a reset button, extra decoupling and SWD test pads (listed in [`pcb/README.md`](pcb/README.md)).
+
+## Licence
+
+The changes and additions made for Trellis Badge are licensed under the CERN Open Hardware Licence
+Version 2 - Permissive ([LICENSE](LICENSE)). The original eInk Badge design remains the work of its author;
+see [`original_design/README.md`](original_design/README.md).

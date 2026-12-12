@@ -78,10 +78,22 @@ Known limitations of this board revision:
   [the hardware reference](docs/06-hardware-reference.md#power-and-batteries) for adding a battery.
 - The back silkscreen still reads "hackstet badge v1.1"; the front says v1.2. The board is v1.2.
 
+## Acknowledgements
+
+The circuit is based on the **eInk Badge** by **Pablo Trujillo Juan**
+([Hackster](https://www.hackster.io/pablotrujillojuan/eink-badge-ca154f),
+[Hackaday.io](https://hackaday.io/project/203217-eink-badge)), a battery-less RP2040 e-paper badge. Its
+schematic and BOM are in [`hardware/original_design/`](hardware/original_design). Trellis Badge redrew
+the board from that schematic (4 layers, different display and layout), added ESD protection, a reset button,
+extra decoupling and test pads, and replaced the Arduino firmware with its own MicroPython firmware and
+setup app. See [`hardware/pcb/README.md`](hardware/pcb/README.md) for the circuit changes.
+
 ## Licences
 
 - Software and firmware (`firmware/`, `docs/`): [MIT](LICENSE)
-- Hardware (`hardware/`): [CERN-OHL-P v2](hardware/LICENSE)
+- Hardware (`hardware/`): [CERN-OHL-P v2](hardware/LICENSE) for the Trellis Badge changes and
+  additions. The original eInk Badge files in `hardware/original_design/` remain their author's work
+  (see [its README](hardware/original_design/README.md)).
 - Included third-party work: MicroPython (MIT, `firmware/micropython/`); the badge fonts are rendered
   from Roboto and Roboto Condensed (Apache 2.0). The PCB was auto-routed with
   [Freerouting](https://github.com/freerouting/freerouting) (not included).
