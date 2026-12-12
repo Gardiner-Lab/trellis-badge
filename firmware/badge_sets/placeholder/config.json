@@ -1,0 +1,67 @@
+{
+  "badges": [
+    {
+      "company": "Translational Plant Biology",
+      "name": "New Group Member",
+      "image": "/img/chimera-plant.bit",
+      "icon": "/img/icon-tpb.bit",
+      "details": [
+        "This badge needs an owner",
+        "Plug in: see pc/PC_SETUP.txt"
+      ]
+    },
+    {
+      "company": "Translational Plant Biology",
+      "name": "Your Name Here",
+      "image": "/img/chimera-plant.bit",
+      "icon": "/img/icon-tpb.bit",
+      "footer_icons": [
+        "/img/icon-dandelion-32.bit",
+        "/img/icon-tpb-32.bit",
+        "/img/icon-ppp-32.bit"
+      ]
+    }
+  ],
+  "statuses": [
+    "Experiment running - please don't touch",
+    "Do not disturb",
+    "In the cleanroom",
+    "At the microscope",
+    "Back in 10 minutes",
+    "Happy to help - just ask"
+  ],
+  "status_templates": [
+    "Back in {min} min",
+    "Back at {time}",
+    "Gel running until {time}",
+    "Incubating until {time}",
+    "Centrifuge done at {time}",
+    "In a meeting until {time}"
+  ],
+  "timer_presets": [
+    30,
+    60,
+    120,
+    180,
+    300,
+    600,
+    900,
+    1200,
+    1800,
+    2700,
+    3600,
+    5400,
+    7200
+  ],
+  "counter_labels": [
+    "A",
+    "B"
+  ],
+  "idle_home_s": 90,
+  "max_partials": 150,
+  "alarm_flash_s": 60,
+  "_setup": {
+    "wear": 0,
+    "status": "(no status)"
+  }
+}

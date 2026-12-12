@@ -1,0 +1,39 @@
+# hackstet badge – PCB v1.1
+
+Generated from `eink_badge_sch_ROI9l5D3jj.pdf` + `bom_RDidQocjmJ.csv` by the scripts in `../pcb_gen/`
+(rebuild: `cd pcb_gen && ./build_all.sh`).
+
+## Order at JLCPCB
+* Upload `hackstet_badge_gerbers_jlcpcb.zip`
+* Layers **4**, thickness 1.6 mm, everything else default (min track 0.127 mm, min via 0.45/0.2 mm – standard 4-layer process).
+* Assembly (optional): `hackstet_badge_bom_jlcpcb.csv` + `hackstet_badge_cpl_jlcpcb.csv`, **both sides** (SW3, SW4, D1, D5 are on the front).
+  Check part rotations in JLC's placement preview.
+
+## Board
+* 86 × 56 mm, 4 layers: F.Cu signal / In1 GND plane / In2 +3V3 plane / B.Cu signal, GND pour + stitching vias on outer layers.
+* Front: 2.9" e-paper (79 × 36.7 mm, e.g. GDEY029T94) in the silkscreen window, buttons A/B and two LEDs below.
+* Back: everything else. J2 (FPC) at the right edge – the display FPC wraps around that edge.
+* Two 3.2 mm lanyard holes at the top corners, plus a 13 × 3 mm badge-clip slot at top centre
+  (2.8 mm of board above it). Size/position: `SLOT_*` in `pcb_gen/gen_board.py`.
+* Front silkscreen art: the five 44 px Badger icons (lab, dandelion, ppp, random, trellis) from `../art/*.bit`,
+  0.16 mm/pixel (≈7 mm each), in the strip above the display. Added by `pcb_gen/add_art.py`; swap icons by
+  editing `ICONS` there and running `SKIP_ROUTE=1 ./build_all.sh` (no re-route needed).
+* Previews: `render_top.png`, `render_bottom.png`.
+
+## Changes vs. the original schematic (please copy into your .kicad_sch)
+| Ref | Part | Connection | Why |
+|---|---|---|---|
+| U4 | USBLC6-2SC6 (C7519) | pins 1,6 = USB D+ (connector side), 3,4 = D−, 5 = +5V, 2 = GND | ESD protection on the USB port |
+| SW2 | SKRK switch (C115357) | RUN ↔ GND | reset button (the schematic numbering skipped SW2) |
+| C23 | 10 µF 0805 | +3V3 ↔ GND at U3 output | AMS1117 is unstable with only 2 × 1 µF |
+| C24 | 10 µF 0805 | +5V ↔ GND at U3 input | input bulk |
+| C25, C26, C27 | 100 nF 0603 | +3V3 ↔ GND at IOVDD pins 10, 42, 49 | one 100 nF per IOVDD pin (RP2040 hardware design guide) |
+| C28 | 100 nF 0603 | +1V1 ↔ GND at DVDD pin 50 | one 100 nF per DVDD pin |
+| TP1–TP4 | 1 mm test pads | SWCLK, SWDIO, GND, +3V3 | SWD debug / recovery |
+
+## BOM lines still missing an LCSC number
+MBR0530 (SOD-123), Si1308EDL (SOT-323), 47 µH FNR4030S inductor, 4.7 µF/25 V 0402, 2.2 Ω 0402 – pick them in JLC's parts library.
+
+## Things to double-check
+* Netlist was transcribed by hand from the PDF – see `NETS` in `pcb_gen/gen_board.py`. EPD CS is on GPIO16 (as drawn).
+* Layout is auto-routed (Freerouting). DRC-clean, but worth a look in KiCad before ordering.

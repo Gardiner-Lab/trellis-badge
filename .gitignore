@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.kicad_prl
+*-backups/
+*.lck
+fp-info-cache
+# board build tools / scratch output
+hardware/tools/
+hardware/pcb_gen/drc*.json
+!hardware/pcb_gen/drc_final.json
+hardware/pcb_gen/build.log
+# personal nametag sets: keep them out of the repo (photos of people)
+firmware/badge_sets/*/
+!firmware/badge_sets/placeholder/
+firmware/device/config.json

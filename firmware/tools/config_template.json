@@ -1,0 +1,20 @@
+{
+  "badges": [
+    {"company": "Trellis Badge", "name": "Your Name",
+     "details": ["Set me up with", "badge_setup.py"],
+     "icon": "/img/icon-trellis.bit"}
+  ],
+  "statuses": [
+    "Experiment running - please don't touch",
+    "Do not disturb",
+    "In the cleanroom",
+    "At the microscope",
+    "Back in 10 minutes",
+    "Happy to help - just ask"
+  ],
+  "timer_presets": [30, 60, 120, 180, 300, 600, 900, 1200, 1800, 2700, 3600, 5400, 7200],
+  "counter_labels": ["A", "B"],
+  "idle_home_s": 90,
+  "max_partials": 150,
+  "alarm_flash_s": 60
+}

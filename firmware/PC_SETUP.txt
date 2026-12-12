@@ -1,0 +1,16 @@
+Trellis Badge - set up your nametag on your own computer
+========================================================
+
+You need Python 3.8 or newer (python.org). Then, with your badge plugged in (USB):
+
+    pip install pillow mpremote pyserial
+    mpremote cp :pc/badge_setup.py :pc/badge_render.py .
+    python badge_setup.py
+
+The second line copies the setup app off your badge into the current folder.
+
+When the app opens (or whenever you plug a badge in) it loads what's on the badge:
+your nametags, pictures, statuses and settings, plus the fonts and icons it needs for the
+preview. Your files are kept in Documents/TrellisBadge/badges/<your name>.
+
+Change things, then press "Send to badge".
